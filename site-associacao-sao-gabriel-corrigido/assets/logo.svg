@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Associação São Gabriel</title>
+  <circle cx="32" cy="32" r="30" fill="#154f55"/>
+  <path d="M32 48V29" fill="none" stroke="#fff9ee" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 34c-8 0-13-4-14-12 8-1 14 3 14 12Z" fill="#f4c85a"/>
+  <path d="M32 29c7 0 12-4 13-11-8-1-13 3-13 11Z" fill="#ed735d"/>
+  <path d="M24 49h16" fill="none" stroke="#fff9ee" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">Foto do parquinho</title><rect width="900" height="600" fill="#cfe8ed"/><circle cx="730" cy="105" r="63" fill="#f4c85a"/>
+  <path d="M0 390c170-58 316-35 450 12 166 59 300-31 450-14v212H0V390Z" fill="#83b99f"/>
+  <path d="M198 450V208h250v242M175 208h296" fill="none" stroke="#154f55" stroke-width="24" stroke-linecap="round"/>
+  <path d="M211 208 323 98l112 110" fill="#ed735d" stroke="#154f55" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M247 270v110m151-110v110" stroke="#f4c85a" stroke-width="13"/><rect x="217" y="371" width="62" height="28" rx="12" fill="#154f55"/><rect x="368" y="371" width="62" height="28" rx="12" fill="#154f55"/>
+  <path d="M510 435h190L602 270l-92 165Z" fill="#f4c85a" stroke="#154f55" stroke-width="18" stroke-linejoin="round"/>
+  <text x="450" y="570" fill="#154f55" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="700">ADICIONE UMA FOTO DO ESPAÇO EXTERNO</text>
+</svg>
+

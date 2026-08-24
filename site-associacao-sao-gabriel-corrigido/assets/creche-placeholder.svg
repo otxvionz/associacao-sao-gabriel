@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Foto da creche</title><desc id="desc">Espaço reservado para inserir uma foto da unidade.</desc>
+  <rect width="900" height="600" fill="#dceeed"/><circle cx="740" cy="115" r="65" fill="#f4c85a"/>
+  <path d="m145 300 305-205 305 205v260H145V300Z" fill="#fff9ee"/><path d="m105 325 345-230 345 230" fill="none" stroke="#154f55" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="225" y="320" width="120" height="120" rx="14" fill="#ed735d"/><rect x="555" y="320" width="120" height="120" rx="14" fill="#f4c85a"/><path d="M393 560V350h114v210" fill="#1d6669"/>
+  <circle cx="475" cy="458" r="8" fill="#fff9ee"/><path d="M0 525c137-43 248-41 363 0 142 50 331-24 537-9v84H0v-75Z" fill="#83b99f"/>
+  <text x="450" y="580" fill="#154f55" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="700">SUBSTITUA PELA FOTO DA UNIDADE</text>
+</svg>
+

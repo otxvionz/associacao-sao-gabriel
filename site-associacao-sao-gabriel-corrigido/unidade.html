@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#154f55" />
+    <meta name="description" content="Conheça esta unidade da Associação São Gabriel." />
+    <title>Unidade | Associação São Gabriel</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="dados.js?v=20260824-2" defer></script>
+    <script src="unidade.js?v=20260824-2" defer></script>
+  </head>
+  <body class="unit-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="52" height="52" /><span><strong data-site="nomeCurto">São Gabriel</strong><small>Educação que acolhe</small></span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+        <nav id="menu-principal" class="main-nav" aria-label="Navegação principal">
+          <a href="index.html#sobre">Sobre nós</a><a href="index.html#unidades">Nossas creches</a><a href="index.html#matricula">Matrícula</a><a href="index.html#contato">Contato</a><a class="button button-small" href="index.html#matricula">Quero matricular</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <div id="unidade-inexistente" class="not-found container" hidden><h1>Unidade não encontrada</h1><p>O endereço acessado não corresponde a uma de nossas creches.</p><a class="button" href="index.html#unidades">Ver todas as unidades</a></div>
+      <div id="conteudo-unidade">
+        <section class="unit-hero">
+          <div class="container">
+            <nav class="breadcrumb" aria-label="Caminho de navegação"><a href="index.html">Início</a><span>›</span><a href="index.html#unidades">Creches</a><span>›</span><strong id="crumb-nome">Unidade</strong></nav>
+            <div class="unit-hero-grid">
+              <div><span class="eyebrow">Nossa unidade</span><h1 id="unit-nome">Nome da creche</h1><p id="unit-descricao"></p><div class="unit-hero-actions"><a class="button button-coral" id="unit-telefone-top" href="#">Ligar para a unidade</a><a class="button button-outline" id="unit-mapa-top" href="#">Como chegar</a></div></div>
+              <div class="unit-cover"><img id="unit-capa" src="assets/creche-placeholder.svg" alt="" /></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section unit-info-section">
+          <div class="container unit-content-grid">
+            <div>
+              <span class="eyebrow">Informações</span><h2>Tudo o que sua família precisa saber</h2>
+              <div class="info-cards">
+                <article><span class="info-icon">⌖</span><div><h3>Endereço</h3><p id="unit-endereco"></p><a id="unit-mapa" href="#">Abrir no Google Maps →</a></div></article>
+                <article><span class="info-icon">◷</span><div><h3>Horário</h3><p id="unit-horario"></p></div></article>
+                <article><span class="info-icon">♧</span><div><h3>Faixa etária</h3><p id="unit-faixa"></p></div></article>
+                <article><span class="info-icon">◎</span><div><h3>Vagas</h3><p id="unit-vagas"></p></div></article>
+              </div>
+            </div>
+            <aside class="unit-contact-card">
+              <span class="eyebrow">Contato direto</span><h2>Fale com esta unidade</h2><p>Nossa equipe está pronta para orientar sobre vagas, matrícula e visitas.</p>
+              <a class="contact-item" id="unit-telefone-link" href="#"><span>Telefone</span><strong id="unit-telefone"></strong></a>
+              <a class="contact-item" id="unit-email-link" href="#"><span>E-mail</span><strong id="unit-email"></strong></a>
+              <a class="button button-full button-coral" id="unit-matricula" href="#">Tenho interesse em uma vaga</a>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section gallery-section">
+          <div class="container"><div class="section-heading"><div><span class="eyebrow">Conheça o espaço</span><h2>Galeria da unidade</h2></div><p>Ambientes preparados para acolher, brincar e aprender.</p></div><div class="unit-gallery" id="unit-galeria"></div></div>
+        </section>
+
+        <section class="other-units section">
+          <div class="container"><div class="section-heading"><div><span class="eyebrow">Outras opções</span><h2>Veja também outras unidades</h2></div><a class="text-link" href="index.html#unidades">Ver todas →</a></div><div class="units-grid compact" id="outras-unidades"></div></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="ano-atual"></span> <span data-site="nomeCurto">São Gabriel</span>.</span><a href="index.html">Voltar ao início</a></div></footer>
+    <a class="whatsapp-float" id="unit-telefone-float" href="#" aria-label="Ligar para esta unidade">☎</a>
+  </body>
+</html>
