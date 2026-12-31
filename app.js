@@ -1,18 +1,3 @@
-const site = DADOS_SITE.associacao;
-
-function linkTelefone(registro) {
-  const numero = String(registro.telefone || "").replace(/\D/g, "");
-  if (!numero) return "";
-  if (numero.startsWith("55")) return `tel:+${numero}`;
-  if (numero.length === 10 || numero.length === 11) return `tel:+55${numero}`;
-  return `tel:+5511${numero}`;
-}
-
-document.querySelectorAll("[data-site]").forEach((el) => {
-  const valor = site[el.dataset.site];
-  if (valor) el.textContent = valor;
-});
-
 document.querySelectorAll("[data-impact]").forEach((el) => {
   const valor = DADOS_SITE.impacto[el.dataset.impact];
   if (valor) el.textContent = valor;
@@ -25,81 +10,118 @@ document.querySelectorAll('[data-site-link="email"]').forEach((el) => (el.href =
 document.querySelectorAll('[data-site-link="mapa"]').forEach((el) => {
   el.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.endereco)}`;
   el.target = "_blank";
-  el.rel = "noopener";
+  el.rel = "noopener noreferrer";
 });
 
 const unitsList = document.querySelector("#lista-unidades");
 const emptyState = document.querySelector("#sem-resultados");
 
-function unitCard(unidade) {
-  return `
-    <article class="unit-card reveal visible">
-      <a class="unit-image" href="./unidade.html?id=${encodeURIComponent(unidade.id)}">
-        <img src="${unidade.fotoCapa}" alt="${unidade.nome}" loading="lazy" />
-        <span>${unidade.bairro}</span>
-      </a>
-      <div class="unit-card-body">
-        <div><small>Unidade ${unidade.id.split("-")[1]}</small><h3>${unidade.nome}</h3></div>
-        <p><span aria-hidden="true">⌖</span> ${unidade.endereco}</p>
-        <p><span aria-hidden="true">◷</span> ${unidade.horario}</p>
-        <div class="unit-card-actions">
-          <a class="button button-small" href="./unidade.html?id=${encodeURIComponent(unidade.id)}">Ver unidade</a>
-          <a class="icon-link" href="${linkTelefone(unidade)}" aria-label="Ligar para ${unidade.nome}">☎</a>
-        </div>
-      </div>
-    </article>`;
+
+const busca = document.querySelector("#busca-unidade");
+const aviso = document.querySelector("#aviso-busca");
+const sugerir = document.querySelector("#sugestao");
+const gps = document.querySelector("#localizar");
+const opcoes = document.querySelector("#bairros");
+for (const l of [...locais].sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"))) {
+  opcoes.append(new Option(l.nome, l.nome));
 }
 
-function renderUnits(unidades) {
-  unitsList.innerHTML = unidades.map(unitCard).join("");
+let pedido = 0;
+function listar(unidades, mensagem = "") {
+  aviso.textContent = mensagem;
+  unitsList.replaceChildren(...unidades.map(u => cartao(u, "Unidade " + u.id.split("-")[1])));
   emptyState.hidden = unidades.length > 0;
 }
 
-renderUnits(DADOS_SITE.unidades);
-
-document.querySelector("#busca-unidade").addEventListener("input", (event) => {
-  const termo = event.target.value.trim().toLocaleLowerCase("pt-BR");
-  const filtradas = DADOS_SITE.unidades.filter((unidade) =>
-    `${unidade.nome} ${unidade.bairro} ${unidade.endereco}`.toLocaleLowerCase("pt-BR").includes(termo),
-  );
-  renderUnits(filtradas);
-});
-
-document.querySelectorAll("[data-placeholder-link]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    showToast("Adicione o arquivo ou link real antes de publicar o site.");
-  });
-});
-
-function showToast(mensagem) {
-  const toast = document.querySelector("#toast");
-  toast.textContent = mensagem;
-  toast.classList.add("show");
-  window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3500);
+function recomendar(ponto, origem) {
+  const ordem = proximas(ponto);
+  aviso.textContent = origem + " · Mais próxima pela estimativa: " + ordem[0].unidade.nome +
+    ". Confira a rota antes de sair.";
+  emptyState.hidden = true;
+  unitsList.replaceChildren(...ordem.map(({ unidade, km }, i) => {
+    const d = km === 0 ? "mesmo ponto de referência" : km < 0.1 ? "menos de 100 m" : km.toFixed(1).replace(".", ",") + " km";
+    const card = cartao(unidade, (i === 0 ? "Mais próxima · " : "") + d);
+    if (!i) card.classList.add("recomendada");
+    return card;
+  }));
 }
 
-const menuButton = document.querySelector(".menu-toggle");
-const menu = document.querySelector(".main-nav");
-menuButton.addEventListener("click", () => {
-  const aberto = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!aberto));
-  menu.classList.toggle("open", !aberto);
+function pesquisar() {
+  pedido++;
+  gps.disabled = false;
+  sugerir.hidden = true;
+  const termo = normalizar(busca.value);
+  if (!termo) return listar(DADOS_SITE.unidades);
+  const { local, sugestao } = buscarLocal(termo);
+  if (local) return recomendar(local.ponto, "Referência em " + local.nome);
+  const filtradas = DADOS_SITE.unidades.filter(u =>
+    normalizar([u.nome, u.bairro, u.endereco].join(" ")).includes(termo));
+  if (sugestao && !filtradas.length) {
+    sugerir.hidden = false;
+    sugerir.textContent = "Você quis dizer " + sugestao.nome + "?";
+    sugerir.value = sugestao.nome;
+  }
+  listar(filtradas, filtradas.length ? "Filtro por texto, sem cálculo de distância." : "Local não identificado.");
+}
+
+sugerir.addEventListener("click", () => {
+  busca.value = sugerir.value;
+  pesquisar();
+  busca.focus();
 });
-menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  menuButton.setAttribute("aria-expanded", "false");
-  menu.classList.remove("open");
-}));
+busca.addEventListener("input", pesquisar);
+document.querySelector("#limpar").addEventListener("click", () => {
+  busca.value = "";
+  pesquisar();
+  busca.focus();
+});
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) entry.target.classList.add("visible");
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll(".reveal").forEach((elemento) => observer.observe(elemento));
+gps.addEventListener("click", () => {
+  const atual = ++pedido;
+  sugerir.hidden = true;
+  busca.value = "";
+  gps.disabled = true;
+  listar(DADOS_SITE.unidades, "Consultando sua localização…");
+  function falha() {
+    if (atual !== pedido) return;
+    gps.disabled = false;
+    aviso.textContent = "Localização indisponível. Digite um bairro ou distrito de São Paulo.";
+  }
+  if (!window.isSecureContext || !navigator.geolocation) return falha();
+  try {
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      if (atual !== pedido) return;
+      gps.disabled = false;
+      const ponto = [coords.latitude, coords.longitude];
+      if (proximas(ponto)[0].km > 80) {
+        listar(DADOS_SITE.unidades, "Você parece estar longe das unidades. Busque pelo bairro em São Paulo.");
+        return;
+      }
+      recomendar(ponto, "Sua localização (precisão de cerca de " + Math.ceil(coords.accuracy) + " m)");
+    }, falha, { maximumAge: 0, timeout: 10000, enableHighAccuracy: false });
+  } catch { falha(); }
+});
+pesquisar();
 
-document.querySelector("#ano-atual").textContent = new Date().getFullYear();
+const escolhida = DADOS_SITE.unidades.find(u =>
+  u.id === new URLSearchParams(location.search).get("unidade"));
+if (escolhida) {
+  const box = document.querySelector(".enrollment-contact");
+  box.querySelector("h3").textContent = escolhida.nome;
+  box.querySelector("p").textContent = escolhida.endereco + " · " + escolhida.horario;
+  const link = box.querySelector("a");
+  link.href = linkTelefone(escolhida);
+  link.textContent = "Ligar para a creche · " + escolhida.telefone;
+}
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".reveal").forEach((elemento) => observer.observe(elemento));
+}
 
 const grupos = DADOS_SITE.remuneracoes || [];
 if (grupos.length && document.querySelector("#pagamentos")) {

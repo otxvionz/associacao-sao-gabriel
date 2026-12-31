@@ -2,6 +2,8 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#154f55" />
     <meta
@@ -10,9 +12,11 @@
     />
     <title>Associação São Gabriel | Educação infantil</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261231-2" />
-    <script src="dados.js?v=20261231-1" defer></script>
-    <script src="app.js?v=20261231-1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261231-3" />
+    <script src="dados.js?v=20261231-3" defer></script>
+    <script src="comum.js?v=20261231-3" defer></script>
+    <script src="localizador.js?v=20261231-3" defer></script>
+    <script src="app.js?v=20261231-3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -71,7 +75,7 @@
           <div><strong data-impact="criancas">1.000+</strong><span>crianças atendidas</span></div>
           <div><strong data-impact="unidades">7</strong><span>creches</span></div>
           <div><strong data-impact="colaboradores">170</strong><span>colaboradores</span></div>
-          <div><strong data-impact="anos">20+</strong><span>anos de atuação</span></div>
+          <div><strong data-impact="anos">19</strong><span>anos de atuação</span></div>
         </div>
       </section>
 
@@ -87,7 +91,7 @@
             <span class="eyebrow">Sobre nós</span>
             <h2>Uma rede de cuidado que transforma a primeira infância</h2>
             <p>
-              Desde <span data-site="fundacao">2004</span>, trabalhamos para que crianças tenham acesso a uma educação infantil de qualidade, em ambientes seguros, acolhedores e cheios de possibilidades.
+              Desde <span data-site="fundacao">2007</span>, trabalhamos para que crianças tenham acesso a uma educação infantil de qualidade, em ambientes seguros, acolhedores e cheios de possibilidades.
             </p>
             <p>
               Em parceria com famílias, educadores e a comunidade, promovemos o desenvolvimento integral de cada criança, respeitando seu tempo, sua história e sua maneira única de descobrir o mundo.
@@ -107,12 +111,21 @@
             <div><span class="eyebrow">Perto de você</span><h2>Conheça nossas creches</h2></div>
             <p>Selecione uma unidade para ver endereço, fotos, horários, contato e informações de matrícula.</p>
           </div>
-          <div class="unit-search reveal">
-            <label for="busca-unidade">Encontre a unidade mais próxima</label>
-            <div class="search-box"><span aria-hidden="true">⌕</span><input id="busca-unidade" type="search" placeholder="Digite o nome ou o bairro" autocomplete="off" /></div>
+          <div class="unit-search" role="search" aria-label="Localizar creches">
+            <label for="busca-unidade">Qual é o seu bairro?</label>
+            <div class="search-box">
+              <input id="busca-unidade" type="search" list="bairros" maxlength="80" placeholder="Ex.: Jardim Peri ou Santana" autocomplete="off" spellcheck="false" aria-describedby="dica-busca" />
+              <datalist id="bairros"></datalist>
+            </div>
+            <button type="button" class="button button-small" id="localizar">Usar minha localização</button>
+            <button type="button" class="text-link" id="limpar">Limpar</button>
+            <p id="dica-busca">Digite um bairro cadastrado, distrito de São Paulo ou nome da creche. As distâncias são estimativas em linha reta a partir de um ponto de referência ou da sua localização, se você permitir. O site faz o cálculo no dispositivo, sem salvar sua posição.</p>
+            <button type="button" class="text-link" id="sugestao" hidden></button>
+            <p id="aviso-busca" role="status"></p>
           </div>
-          <div class="units-grid" id="lista-unidades" aria-live="polite"></div>
-          <p class="empty-state" id="sem-resultados" hidden>Nenhuma unidade encontrada. Tente outro nome ou bairro.</p>
+          <noscript>Ative o JavaScript para buscar creches ou ligue para (11) 4328-1808.</noscript>
+          <div class="units-grid" id="lista-unidades"></div>
+          <p class="empty-state" id="sem-resultados" hidden>Tente o nome do distrito, escolha uma sugestão ou use sua localização.</p>
         </div>
       </section>
 
@@ -132,7 +145,7 @@
             <span class="eyebrow">Atendimento por telefone</span>
             <h3>Quer saber sobre uma vaga?</h3>
             <p>Escolha uma unidade acima e use o telefone disponível na página dela. Para assuntos gerais, ligue para a Associação.</p>
-            <a class="button button-full button-coral" data-site-link="telefone" href="#">Ligar para a Associação</a>
+            <a class="button button-full button-coral" data-site-link="telefone" href="tel:+551143281808">Ligar para a Associação</a>
           </div>
         </div>
       </section>
@@ -278,13 +291,20 @@
         </div>
       </section>
 
+      <section class="container avisos" id="privacidade">
+        <h2>Privacidade e uso do site</h2>
+        <p>A busca funciona sem cadastro. O nome digitado e as coordenadas são processados no navegador. O site não envia esses dados à associação nem os grava. Você pode recusar ou revogar o acesso à localização nas configurações do navegador.</p>
+        <p>A hospedagem e o Google Fonts podem receber dados técnicos, como o endereço IP. Ao abrir um mapa ou outro link externo, você passa a usar o serviço de destino.</p>
+        <p>As sugestões de creches não garantem vaga. Confirme a rota e a disponibilidade com a unidade. Para dúvidas sobre dados pessoais, <a data-site-link="email" href="mailto:associacaosaogabriel2007@gmail.com">fale com a associação</a>.</p>
+      </section>
+
       <section class="contact-cta" id="contato">
         <div class="container contact-grid">
           <div><span class="eyebrow eyebrow-light">Fale conosco</span><h2>Educar é construir o amanhã, juntos.</h2><p>Estamos à disposição para atender famílias, parceiros e toda a comunidade.</p></div>
           <div class="contact-links">
-            <a data-site-link="telefone" href="#"><span>Telefone</span><strong data-site="telefone">(11) 4000-0000</strong></a>
-            <a data-site-link="email" href="#"><span>E-mail</span><strong data-site="email">associacaosaogabriel2007@gmail.com</strong></a>
-            <a data-site-link="mapa" href="#"><span>Endereço</span><strong data-site="endereco">Rua Exemplo, 100 — Centro</strong></a>
+            <a data-site-link="telefone" href="tel:+551143281808"><span>Telefone</span><strong data-site="telefone">(11) 4328-1808</strong></a>
+            <a data-site-link="email" href="mailto:associacaosaogabriel2007@gmail.com"><span>E-mail</span><strong data-site="email">associacaosaogabriel2007@gmail.com</strong></a>
+            <a data-site-link="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Itaberaba+2189+Sao+Paulo"><span>Endereço</span><strong data-site="endereco">Avenida Itaberaba, 2189, 2º andar, São Paulo</strong></a>
           </div>
         </div>
       </section>
@@ -294,12 +314,11 @@
       <div class="container footer-grid">
         <div class="footer-brand"><a class="brand brand-light" href="#inicio"><img src="assets/logo.svg" alt="" width="54" height="54" /><span><strong data-site="nomeCurto">São Gabriel</strong><small data-site="slogan">Cuidar, educar e transformar futuros.</small></span></a><p>Organização sem fins lucrativos dedicada à primeira infância.</p></div>
         <div><h3>Navegação</h3><a href="#sobre">Sobre nós</a><a href="#unidades">Nossas creches</a><a href="#matricula">Matrícula</a><a href="#transparencia">Transparência</a><a href="#legislacao">Legislação</a><a href="#salarios">Salários por cargo</a></div>
-        <div><h3>Atendimento</h3><a data-site-link="telefone" href="#">Telefone</a><a data-site-link="email" href="#">E-mail</a><a href="#faq">Dúvidas frequentes</a></div>
-        <div><h3>Institucional</h3><span>CNPJ: <span data-site="cnpj">00.000.000/0001-00</span></span><a href="#" data-placeholder-link>Política de privacidade</a><a href="#" data-placeholder-link>Termos de uso</a></div>
+        <div><h3>Atendimento</h3><a data-site-link="telefone" href="tel:+551143281808">Telefone</a><a data-site-link="email" href="mailto:associacaosaogabriel2007@gmail.com">E-mail</a><a href="#faq">Dúvidas frequentes</a></div>
+        <div><h3>Institucional</h3><span>CNPJ: <span data-site="cnpj">09.359.786/0001-02</span></span><a href="#privacidade">Privacidade e uso do site</a></div>
       </div>
       <div class="container footer-bottom"><span>© <span id="ano-atual"></span> <span data-site="nomeCurto">São Gabriel</span>. Todos os direitos reservados.</span><span>Feito com cuidado para quem cuida.</span></div>
     </footer>
-    <a class="whatsapp-float" data-site-link="telefone" href="#" aria-label="Ligar para a associação">☎</a>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <a class="whatsapp-float" data-site-link="telefone" href="tel:+551143281808" aria-label="Ligar para a associação">☎</a>
   </body>
 </html>
