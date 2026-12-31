@@ -342,3 +342,10 @@ h3 { font-size: 1.35rem; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+#referencia-salarial tbody th { font-weight: 500; line-height: 1.35; }
+#referencia-salarial td { white-space: nowrap; }
+#referencia-salarial tbody tr:nth-child(even) { background: #f5faf9; }
+#referencia-salarial + p a { margin-top: 0; }
+#referencia-salarial + p, #repasses { margin-top: 18px; }
+#repasses h4 { margin: 0 0 10px; font-size: 1.1rem; }
