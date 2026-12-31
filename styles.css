@@ -165,7 +165,19 @@ h3 { font-size: 1.35rem; }
 .form-note { text-align: center; }
 
 .transparency { background: var(--cream); }
-.transparency-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 100px; }
+.transparency-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: start; gap: 64px; overflow-wrap: anywhere; }
+.transparency-grid > div { min-width: 0; }
+.transparency-grid h3 { font-size: 1.65rem; }
+.transparency-grid h3 + p { margin: 10px 0 22px; }
+.transparency-grid .documents { padding-bottom: 18px; }
+.pay-panel { padding: clamp(16px, 3vw, 30px); background: white; border-radius: var(--radius); border-top: 5px solid var(--yellow); }
+.pay-panel a { display: inline-block; margin-top: 18px; color: var(--green-800); font-weight: 700; text-decoration: underline; }
+.pay-panel select { display: block; width: 100%; padding: 10px; margin: 6px 0 18px; border: 1px solid var(--green-700); border-radius: 8px; font: inherit; color: inherit; background: white; }
+.pay-panel table { width: 100%; border-collapse: collapse; text-align: left; }
+.pay-panel caption { text-align: left; font-weight: bold; margin-bottom: 8px; }
+.pay-panel :is(th, td) { padding: 10px 4px; border-bottom: 1px solid var(--line); }
+.pay-panel thead { background: var(--green-100); }
+.pay-panel tr > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .documents { display: grid; gap: 13px; }
 .documents a { display: grid; grid-template-columns: 55px 1fr auto; gap: 16px; align-items: center; padding: 17px; border-radius: 16px; background: white; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
 .documents a:hover { transform: translateX(5px); box-shadow: 0 12px 30px rgba(21, 79, 85, .08); }
