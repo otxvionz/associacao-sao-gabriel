@@ -10,7 +10,7 @@
     />
     <title>Associação São Gabriel | Educação infantil</title>
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261231-1" />
+    <link rel="stylesheet" href="styles.css?v=20261231-2" />
     <script src="dados.js?v=20261231-1" defer></script>
     <script src="app.js?v=20261231-1" defer></script>
   </head>
@@ -144,9 +144,36 @@
           <div class="transparency-grid">
             <div id="salarios">
               <h3>Salários por cargo</h3>
-              <p>Valores pagos com recursos das parcerias com a Secretaria Municipal de Educação de São Paulo, por mês e por unidade.</p>
+              <p>Todos os cargos da tabela têm jornada de 40 horas semanais.</p>
               <div class="pay-panel">
-                <p id="sem-pagamentos">Ainda não há valores publicados nesta página.</p>
+                <table id="referencia-salarial">
+                  <caption>Tabela salarial de referência</caption>
+                  <thead><tr><th scope="col">Cargo</th><th scope="col">Salário (R$)</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Diretor</th><td>6.592,32</td></tr>
+                    <tr><th scope="row">Assistente de diretor</th><td>6.173,76</td></tr>
+                    <tr><th scope="row">Coordenador pedagógico (a)</th><td>5.859,84</td></tr>
+                    <tr><th scope="row">P.E.I.</th><td>5.130,63</td></tr>
+                    <tr><th scope="row">Cozinheira</th><td>2.318,30</td></tr>
+                    <tr><th scope="row">Lactarista</th><td>1.947,37</td></tr>
+                    <tr><th scope="row">Auxiliar de cozinha</th><td>1.947,37</td></tr>
+                    <tr><th scope="row">Auxiliar de limpeza</th><td>1.947,37</td></tr>
+                    <tr><th scope="row">Auxiliar de desenvolvimento infantil</th><td>1.974,03</td></tr>
+                    <tr><th scope="row">Auxiliar de primeira infância</th><td>1.974,03</td></tr>
+                    <tr><th scope="row">Jovem aprendiz</th><td>1.142,33</td></tr>
+                    <tr><th scope="row">Auxiliar administrativo</th><td>1.893,98</td></tr>
+                    <tr><th scope="row">Auxiliar administrativo II</th><td>2.308,93</td></tr>
+                    <tr><th scope="row">Auxiliar administrativo III</th><td>2.785,14</td></tr>
+                    <tr><th scope="row">Analista júnior</th><td>4.040,63</td></tr>
+                    <tr><th scope="row">Analista pleno</th><td>5.267,25</td></tr>
+                    <tr><th scope="row">Gerente escolar</th><td>7.912,50</td></tr>
+                  </tbody>
+                </table>
+                <p><small>Fonte: <a href="https://www.plenoviver.org.br/lei-12527-2011" target="_blank" rel="noopener noreferrer">Pleno Viver · Acesso à Informação ↗</a></small></p>
+              </div>
+              <div class="pay-panel" id="repasses">
+                <h4>Pagamentos por unidade</h4>
+                <p id="sem-pagamentos">Os valores pagos por mês e unidade com recursos das parcerias ainda não estão disponíveis nesta página.</p>
                 <div id="pagamentos" hidden>
                   <label for="periodo">Mês e unidade</label>
                   <select id="periodo"></select>
