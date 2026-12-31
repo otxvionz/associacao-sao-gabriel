@@ -5,6 +5,10 @@
  */
 
 const DADOS_SITE = {
+  // Use um grupo por mês e unidade, do mais recente ao mais antigo.
+  // Inclua somente valores aprovados para divulgação, sem dados pessoais.
+  // Formato: { mes: "MM/AAAA", unidade: "CEI ...", pagamentos: [{ cargo: "...", valor: 0.00 }] }
+  remuneracoes: [],
   associacao: {
     nome: "Associação São Gabriel",
     nomeCurto: "São Gabriel",
