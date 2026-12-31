@@ -100,3 +100,34 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach((elemento) => observer.observe(elemento));
 
 document.querySelector("#ano-atual").textContent = new Date().getFullYear();
+
+const grupos = DADOS_SITE.remuneracoes || [];
+if (grupos.length && document.querySelector("#pagamentos")) {
+  const seletor = document.querySelector("#periodo");
+  const painel = document.querySelector("#pagamentos");
+  const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+  grupos.forEach(({ mes, unidade }, indice) => {
+    seletor.add(new Option(mes + " — " + unidade, indice));
+  });
+
+  function mostrarPagamentos() {
+    const grupo = grupos[seletor.selectedIndex];
+    painel.querySelector("caption").textContent = grupo.unidade + " • " + grupo.mes;
+    const corpo = painel.querySelector("tbody");
+    corpo.replaceChildren();
+    grupo.pagamentos.forEach(({ cargo, valor }) => {
+      const linha = corpo.insertRow();
+      const rotulo = document.createElement("th");
+      rotulo.scope = "row";
+      rotulo.textContent = cargo;
+      linha.append(rotulo);
+      linha.insertCell().textContent = Number.isFinite(valor) ? reais.format(valor) : "Indisponível";
+    });
+  }
+
+  seletor.addEventListener("change", mostrarPagamentos);
+  mostrarPagamentos();
+  document.querySelector("#sem-pagamentos").hidden = true;
+  painel.hidden = false;
+}
